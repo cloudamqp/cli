@@ -85,7 +85,7 @@ cloudamqp instance nodes versions 1234
 ## Important notes
 
 - Upgrade operations are **async**: they return immediately but run in the background.
-- Poll `instance get <id>` to check when the instance is ready again.
-- Plan changes via `instance update <id> --plan=<plan>` may cause brief downtime.
+- Poll `cloudamqp instance get <id>` to check when the instance is ready again.
+- Plan changes via `cloudamqp instance update <id> --plan=<plan>` may cause brief downtime.
 - `restart-rabbitmq` does a rolling restart on HA clusters (minimal disruption).
 - `restart-cluster` restarts all nodes simultaneously (causes downtime).
