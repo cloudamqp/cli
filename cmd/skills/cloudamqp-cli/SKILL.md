@@ -10,10 +10,10 @@ allowed-tools: Bash(cloudamqp instance list:*), Bash(cloudamqp instance get:*), 
 
 ```bash
 cloudamqp instance list
-cloudamqp instance get --id <id>
+cloudamqp instance get <id>
 cloudamqp instance create --name=<name> --plan=<plan> --region=<region> --wait
-cloudamqp instance restart-rabbitmq --id <id>
-cloudamqp instance delete --id <id>   # ask the user first, see Key behaviors
+cloudamqp instance restart-rabbitmq <id>
+cloudamqp instance delete <id>   # ask the user first, see Key behaviors
 ```
 
 ## Authentication
@@ -39,10 +39,10 @@ Read commands (`list`, `get`) support `-o json` for machine-readable output and 
 ```bash
 cloudamqp instance create --name=<name> --plan=<plan> --region=<region> [--tags=<tag>...] [--vpc-id=<id>] [--wait] [--wait-timeout=20m]
 cloudamqp instance list [--details]
-cloudamqp instance get --id <id>
-cloudamqp instance update --id <id> [--name=<name>] [--plan=<plan>]
-cloudamqp instance delete --id <id> [--force]
-cloudamqp instance resize-disk --id <id> --disk-size=<gb> [--allow-downtime]
+cloudamqp instance get <id>
+cloudamqp instance update <id> [--name=<name>] [--plan=<plan>]
+cloudamqp instance delete <id> [--force]
+cloudamqp instance resize-disk <id> --disk-size=<gb> [--allow-downtime]
 ```
 
 ### Copy settings between instances (dedicated only)
@@ -55,39 +55,39 @@ cloudamqp instance create --name=staging --plan=<plan> --region=<region> \
 ### Node and plugin management
 
 ```bash
-cloudamqp instance nodes list --id <id>
-cloudamqp instance nodes versions --id <id>
-cloudamqp instance plugins list --id <id>
+cloudamqp instance nodes list <id>
+cloudamqp instance nodes versions <id>
+cloudamqp instance plugins list <id>
 ```
 
 ### RabbitMQ configuration
 
 ```bash
-cloudamqp instance config list --id <id>
-cloudamqp instance config get --id <id> --key <key>
-cloudamqp instance config set --id <id> --key <key> --value <value>
+cloudamqp instance config list <id>
+cloudamqp instance config get <id> <key>
+cloudamqp instance config set <id> <key> <value>
 ```
 
 ### Instance actions
 
 ```bash
 # restarts (rolling for HA clusters)
-cloudamqp instance restart-rabbitmq --id <id> [--nodes=node1,node2]
-cloudamqp instance restart-cluster --id <id>          # full restart, causes downtime
-cloudamqp instance restart-management --id <id>
+cloudamqp instance restart-rabbitmq <id> [--nodes=node1,node2]
+cloudamqp instance restart-cluster <id>          # full restart, causes downtime
+cloudamqp instance restart-management <id>
 
 # start/stop
-cloudamqp instance start --id <id>
-cloudamqp instance stop --id <id>
-cloudamqp instance reboot --id <id>
-cloudamqp instance start-cluster --id <id>
-cloudamqp instance stop-cluster --id <id>
+cloudamqp instance start <id>
+cloudamqp instance stop <id>
+cloudamqp instance reboot <id>
+cloudamqp instance start-cluster <id>
+cloudamqp instance stop-cluster <id>
 
 # upgrades — async, return immediately, poll until ready
-cloudamqp instance upgrade-erlang --id <id>
-cloudamqp instance upgrade-rabbitmq --id <id> --version=<version>
-cloudamqp instance upgrade-all --id <id>
-cloudamqp instance upgrade-versions --id <id>
+cloudamqp instance upgrade-erlang <id>
+cloudamqp instance upgrade-rabbitmq <id> --version=<version>
+cloudamqp instance upgrade-all <id>
+cloudamqp instance upgrade-versions <id>
 ```
 
 ### VPC management
@@ -95,9 +95,9 @@ cloudamqp instance upgrade-versions --id <id>
 ```bash
 cloudamqp vpc create --name=<name> --region=<region> --subnet=<cidr>
 cloudamqp vpc list
-cloudamqp vpc get --id <id>
-cloudamqp vpc update --id <id> --name=<name>
-cloudamqp vpc delete --id <id>
+cloudamqp vpc get <id>
+cloudamqp vpc update <id> --name=<name>
+cloudamqp vpc delete <id>
 ```
 
 ### Team management
@@ -119,7 +119,7 @@ cloudamqp audit [--timestamp=2024-01]
 
 ## Key behaviors
 
-- **Async**: creation, resizes, upgrades return immediately. Use `--wait` on create, or poll `instance get --id <id> -o json | jq -r '.ready'` until `"Yes"`.
+- **Async**: creation, resizes, upgrades return immediately. Use `--wait` on create, or poll `instance get <id> -o json | jq -r '.ready'` until `"Yes"`.
 - **Destructive commands** (`delete`, `stop`, `stop-cluster`, `restart-cluster`, `reboot`, `team remove`) cause downtime or can't be undone. Ask the user and name the instance before you run one. Only `instance delete` and `vpc delete` take `--force`, which skips their own prompt: add it only after the user says yes.
 - **Multiple tags**: repeat the flag: `--tags=prod --tags=web`.
 - **Plan/region names**: always run `cloudamqp plans` / `cloudamqp regions` first — never hardcode them.
