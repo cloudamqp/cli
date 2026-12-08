@@ -48,6 +48,8 @@ done
 
 ## Skip confirmations in scripts
 
+Ask the user and name the instance or VPC before you run these.
+
 ```bash
 cloudamqp instance delete --id <id> --force
 cloudamqp vpc delete --id <id> --force

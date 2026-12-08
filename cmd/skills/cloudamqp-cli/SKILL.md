@@ -21,7 +21,7 @@ cloudamqp instance delete --id <id>   # ask the user first, see Key behaviors
 Check auth before running anything. Interactive prompts don't work in agent context. Don't print the key:
 
 ```bash
-test -s ~/.cloudamqprc && echo configured || echo "not configured"
+{ [ -n "${CLOUDAMQP_APIKEY:-}" ] || test -s ~/.cloudamqprc; } && echo configured || echo "not configured"
 ```
 
 If it isn't configured, ask the user to create the key at https://customer.cloudamqp.com/apikeys and write it to `~/.cloudamqprc` (mode 600) themselves. Don't ask them to paste it into the chat.
