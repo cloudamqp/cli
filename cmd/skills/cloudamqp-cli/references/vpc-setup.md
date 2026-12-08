@@ -23,19 +23,19 @@ cloudamqp instance create \
 
 ```bash
 cloudamqp vpc list
-cloudamqp vpc get --id 5678
+cloudamqp vpc get 5678
 ```
 
 ## Update VPC name
 
 ```bash
-cloudamqp vpc update --id 5678 --name=new-vpc-name
+cloudamqp vpc update 5678 --name=new-vpc-name
 ```
 
 ## Delete a VPC
 
 ```bash
-cloudamqp vpc delete --id 5678
+cloudamqp vpc delete 5678
 ```
 
 Remove all instances from the VPC before deleting it.
@@ -58,6 +58,6 @@ cloudamqp instance create \
   --wait
 
 # 4. verify
-cloudamqp instance get --id <instance-id>
-cloudamqp vpc get --id <vpc-id>
+cloudamqp instance get <instance-id>
+cloudamqp vpc get <vpc-id>
 ```
