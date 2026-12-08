@@ -6,7 +6,7 @@ Read commands (`list`, `get`, `plans`, `regions`) support `-o json`. All values 
 
 ```bash
 # get connection URL for an instance (masked; add --show-url for full URL)
-cloudamqp instance get --id <id> -o json | jq -r '.url'
+cloudamqp instance get <id> -o json | jq -r '.url'
 
 # find instances that aren't ready (requires --details; ready is "Yes"/"No" string)
 cloudamqp instance list --details -o json | jq -r '.[] | select(.ready == "No") | "\(.id) \(.name)"'
@@ -40,7 +40,7 @@ Or poll manually:
 
 ```bash
 while true; do
-  STATUS=$(cloudamqp instance get --id "$INSTANCE_ID" -o json | jq -r '.ready')
+  STATUS=$(cloudamqp instance get "$INSTANCE_ID" -o json | jq -r '.ready')
   [ "$STATUS" = "Yes" ] && break
   sleep 30
 done
@@ -51,8 +51,8 @@ done
 Ask the user and name the instance or VPC before you run these.
 
 ```bash
-cloudamqp instance delete --id <id> --force
-cloudamqp vpc delete --id <id> --force
+cloudamqp instance delete <id> --force
+cloudamqp vpc delete <id> --force
 ```
 
 ## Batch operations
@@ -60,7 +60,7 @@ cloudamqp vpc delete --id <id> --force
 ```bash
 # restart all instances tagged "staging" (--details required for tags field)
 for ID in $(cloudamqp instance list --details -o json | jq -r '.[] | select(.tags | split(",") | map(ltrimstr(" ")) | contains(["staging"])) | .id'); do
-  cloudamqp instance restart-rabbitmq --id "$ID"
+  cloudamqp instance restart-rabbitmq "$ID"
 done
 ```
 
