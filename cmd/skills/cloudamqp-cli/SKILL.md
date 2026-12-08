@@ -115,13 +115,12 @@ cloudamqp team remove --email=<email>
 cloudamqp plans [--backend=rabbitmq|lavinmq]   # always fetch, never guess
 cloudamqp regions [--provider=<provider>]       # always fetch, never guess
 cloudamqp audit [--timestamp=2024-01]
-cloudamqp rotate-key
 ```
 
 ## Key behaviors
 
 - **Async**: creation, resizes, upgrades return immediately. Use `--wait` on create, or poll `instance get --id <id> -o json | jq -r '.ready'` until `"Yes"`.
-- **Destructive commands** (`delete`, `stop`, `stop-cluster`, `restart-cluster`, `reboot`, `team remove`, `rotate-key`) cause downtime or can't be undone. Ask the user and name the instance before you run one. Use `--force` only after they say yes.
+- **Destructive commands** (`delete`, `stop`, `stop-cluster`, `restart-cluster`, `reboot`, `team remove`) cause downtime or can't be undone. Ask the user and name the instance before you run one. Only `instance delete` and `vpc delete` take `--force`, which skips their own prompt: add it only after the user says yes.
 - **Multiple tags**: repeat the flag: `--tags=prod --tags=web`.
 - **Plan/region names**: always run `cloudamqp plans` / `cloudamqp regions` first — never hardcode them.
 
