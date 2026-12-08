@@ -1,7 +1,7 @@
 ---
 name: cloudamqp-cli
 description: Manage CloudAMQP instances, VPCs, teams, and RabbitMQ/LavinMQ configuration using the cloudamqp CLI. Use this skill whenever the user wants to create, list, inspect, update, delete, upgrade, restart, or troubleshoot CloudAMQP instances — even if they just say "spin up a RabbitMQ", "check my instances", or "upgrade my broker". Also use it for VPC setup, team management, and RabbitMQ config changes.
-allowed-tools: Bash(cloudamqp:*), Bash(jq:*), Bash(cat:*), Bash(echo:*), Bash(chmod:*), Bash(grep:*), Bash(sleep:*)
+allowed-tools: Bash(cloudamqp instance list:*), Bash(cloudamqp instance get:*), Bash(cloudamqp plans:*), Bash(cloudamqp regions:*), Bash(jq:*), Bash(echo:*), Bash(grep:*), Bash(sleep:*)
 ---
 
 # CloudAMQP CLI
@@ -13,23 +13,18 @@ cloudamqp instance list
 cloudamqp instance get --id <id>
 cloudamqp instance create --name=<name> --plan=<plan> --region=<region> --wait
 cloudamqp instance restart-rabbitmq --id <id>
-cloudamqp instance delete --id <id> --force
+cloudamqp instance delete --id <id>   # ask the user first, see Key behaviors
 ```
 
 ## Authentication
 
-Check auth before running anything — interactive prompts don't work in agent context:
+Check auth before running anything. Interactive prompts don't work in agent context. Don't print the key:
 
 ```bash
-cat ~/.cloudamqprc 2>/dev/null || echo "not configured"
+test -s ~/.cloudamqprc && echo configured || echo "not configured"
 ```
 
-If not configured, ask the user for their API key (from https://customer.cloudamqp.com/apikeys), then:
-
-```bash
-echo "<api-key>" > ~/.cloudamqprc
-chmod 600 ~/.cloudamqprc
-```
+If it isn't configured, ask the user to create the key at https://customer.cloudamqp.com/apikeys and write it to `~/.cloudamqprc` (mode 600) themselves. Don't ask them to paste it into the chat.
 
 Alternatively, set `CLOUDAMQP_APIKEY` in the environment. If neither is set, all commands will fail.
 
@@ -126,7 +121,7 @@ cloudamqp rotate-key
 ## Key behaviors
 
 - **Async**: creation, resizes, upgrades return immediately. Use `--wait` on create, or poll `instance get --id <id> -o json | jq -r '.ready'` until `"Yes"`.
-- **Destructive commands** prompt for confirmation — use `--force` to skip.
+- **Destructive commands** (`delete`, `stop`, `stop-cluster`, `restart-cluster`, `reboot`, `team remove`, `rotate-key`) cause downtime or can't be undone. Ask the user and name the instance before you run one. Use `--force` only after they say yes.
 - **Multiple tags**: repeat the flag: `--tags=prod --tags=web`.
 - **Plan/region names**: always run `cloudamqp plans` / `cloudamqp regions` first — never hardcode them.
 
